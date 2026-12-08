@@ -42,6 +42,9 @@ jobs:
           scope: "@ryanhelms"
       - run: npm ci
       - run: npm test
+        env:
+          # tsup's declaration build needs about 2 GB (see ci.yml).
+          NODE_OPTIONS: --max-old-space-size=4096
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
