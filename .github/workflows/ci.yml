@@ -71,8 +71,10 @@ jobs:
             node scripts/check-migration-notes.mjs --base "$PR_BASE" --head "$PR_HEAD"
           elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
             node scripts/check-migration-notes.mjs --base "$PUSH_BEFORE" --head "$GITHUB_SHA"
-          else
+          elif git rev-parse --verify --quiet "$GITHUB_SHA~1" > /dev/null; then
             node scripts/check-migration-notes.mjs --base "$GITHUB_SHA~1" --head "$GITHUB_SHA"
+          else
+            echo "First commit: no earlier commit to compare."
           fi
           node scripts/check-migration-notes.mjs --validate
 
