@@ -1,0 +1,157 @@
+{
+  "name": "@ryanhelms/mcp-kit",
+  "version": "0.1.0",
+  "description": "A TypeScript kit for building MCP servers and MCP Apps views: transport, token store, vendor client policy, catalog engine, compaction, learning and views",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ryan Helms <ryan@helms.ai>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryanhelms/mcp-kit.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "docs/migrations"
+  ],
+  "bin": {
+    "mcp-kit-config": "./dist/bin/mcp-kit-config.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./transport": {
+      "types": "./dist/transport/index.d.ts",
+      "default": "./dist/transport/index.js"
+    },
+    "./auth": {
+      "types": "./dist/auth/index.d.ts",
+      "default": "./dist/auth/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./util": {
+      "types": "./dist/util/index.d.ts",
+      "default": "./dist/util/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "default": "./dist/config/index.js"
+    },
+    "./dev": {
+      "types": "./dist/dev/index.d.ts",
+      "default": "./dist/dev/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog/index.d.ts",
+      "default": "./dist/catalog/index.js"
+    },
+    "./richtext": {
+      "types": "./dist/richtext/index.d.ts",
+      "default": "./dist/richtext/index.js"
+    },
+    "./compaction": {
+      "types": "./dist/compaction/index.d.ts",
+      "default": "./dist/compaction/index.js"
+    },
+    "./learning": {
+      "types": "./dist/learning/index.d.ts",
+      "default": "./dist/learning/index.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives/index.d.ts",
+      "default": "./dist/primitives/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./apps": {
+      "types": "./dist/apps/index.d.ts",
+      "default": "./dist/apps/index.js"
+    },
+    "./apps/contract": {
+      "types": "./dist/apps/contract/index.d.ts",
+      "default": "./dist/apps/contract/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts/index.d.ts",
+      "default": "./dist/contracts/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    },
+    "./testing/host": {
+      "types": "./dist/testing/host.d.ts",
+      "default": "./dist/testing/host.js"
+    },
+    "./view": {
+      "types": "./dist/view/index.d.ts",
+      "default": "./dist/view/index.js"
+    },
+    "./view/react": {
+      "types": "./dist/view/react.d.ts",
+      "default": "./dist/view/react.js"
+    },
+    "./view/tokens.css": "./dist/view/tokens.css"
+  },
+  "scripts": {
+    "build": "tsup",
+    "pretest": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.view.json && tsc --noEmit -p tsconfig.view-server.json",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test:package": "node scripts/package-smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-apps"
+  ],
+  "peerDependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.0 || ^4.4.3"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.8.1",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.9.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^4.1.10",
+    "zod": "^4.4.3"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1"
+  }
+}

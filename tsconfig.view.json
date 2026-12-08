@@ -1,0 +1,29 @@
+{
+  // The browser half of the kit: @ryanhelms/mcp-kit/view, the fake host at
+  // @ryanhelms/mcp-kit/testing/host, and their tests.
+  //
+  // DOM types on and Node types off, so a Node global used in browser code
+  // fails the typecheck rather than the person's browser. Bundler resolution,
+  // because a bundler is what consumes this code, and because ext-apps 1.7.5
+  // ships declaration files with extensionless relative imports ("./types")
+  // that NodeNext cannot follow: under NodeNext, AppBridge loses its base
+  // class and every type from its types module.
+  //
+  // tsconfig.json excludes these files, so each is checked under one config.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": [
+    "src/view/**/*.ts",
+    "src/testing/host.ts",
+    "test/view.test.ts",
+    "test/view-react.test.ts",
+    "test/view-loading.test.ts",
+    "test/view-loading-react.test.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

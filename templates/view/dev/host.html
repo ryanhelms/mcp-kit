@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>View dev host</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+      }
+      /* The page follows its own Dark theme switch, not the system's. */
+      body {
+        background: #ffffff;
+        color: #1c1c1c;
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        min-height: 100vh;
+      }
+      body[data-theme="dark"] {
+        background: #16191d;
+        color: #e6e8eb;
+        color-scheme: dark;
+      }
+      .stage {
+        padding: 16px;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 14px;
+      }
+      iframe {
+        width: 100%;
+        /* Until the view reports its size; then the size it asks for. */
+        height: 320px;
+        border: 1px solid #8884;
+        border-radius: 8px;
+        background: transparent;
+      }
+      aside {
+        border-left: 1px solid #8884;
+        padding: 16px;
+        font-size: 12px;
+        overflow: auto;
+        max-height: 100vh;
+        box-sizing: border-box;
+      }
+      aside li {
+        margin-bottom: 8px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="bar" role="toolbar" aria-label="Host controls">
+        <label><input type="checkbox" id="dark" /> Dark theme</label>
+        <label><input type="checkbox" id="palette" /> Host colours</label>
+        <button type="button" data-scenario="pending">Pending</button>
+        <button type="button" data-scenario="reading">Reading</button>
+        <button type="button" data-scenario="ready">Result</button>
+        <button type="button" data-scenario="page-fails">Page fails</button>
+        <button type="button" data-scenario="empty">Empty</button>
+        <button type="button" data-scenario="failed">Failed</button>
+      </div>
+      <iframe id="view" title="The view under test" sandbox="allow-scripts"></iframe>
+    </div>
+    <aside>
+      <h2>What the view sent</h2>
+      <ol id="log"></ol>
+    </aside>
+    <script type="module" src="./host.ts"></script>
+  </body>
+</html>

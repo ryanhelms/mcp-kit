@@ -1,0 +1,16 @@
+{
+  // Tests that run a view in the fake host against a real kit server
+  // (test/view-server.test.ts). They need all three halves at once: Bundler
+  // resolution for ext-apps' declaration files (see tsconfig.view.json), DOM
+  // for the view, and Node for the server. tsconfig.json and
+  // tsconfig.view.json each lack one, so these files are checked here alone.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": ["test/view-server.test.ts"],
+  "exclude": ["node_modules", "dist"]
+}

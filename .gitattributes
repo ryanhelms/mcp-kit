@@ -1,0 +1,30 @@
+# Line endings, settled here rather than per-developer.
+#
+# The repository has always stored LF — `git ls-files --eol` reports i/lf for
+# every one of its 151 tracked files. What differed was the WORKING TREE: on
+# Windows, git's core.autocrlf=true checks files out as CRLF, and Prettier
+# checks the working tree and defaults to LF. So `npm run lint` failed on 123
+# files for a developer on Windows and passed for everyone else and in CI —
+# the most annoying shape a lint failure can take, because it is invisible to
+# whoever could fix it.
+#
+# `text=auto eol=lf` makes the working tree LF on every platform regardless of
+# what core.autocrlf says, so the check means the same thing everywhere. It
+# changes no file content in the repository; only what lands on disk.
+#
+# text=auto still lets git detect binary files and leave them alone, but the
+# explicit rules below remove any doubt for the types this repo carries.
+* text=auto eol=lf
+
+# Binary: never touched, whatever the detection heuristic thinks.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.woff binary
+*.woff2 binary

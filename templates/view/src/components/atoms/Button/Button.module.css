@@ -1,0 +1,52 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.primary {
+  background: var(--brand-primary);
+  color: var(--text-on-brand);
+}
+
+.secondary {
+  background: var(--surface-card);
+  color: var(--text-heading);
+  border-color: var(--border-strong-color);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text-link);
+}
+
+.ghost:hover {
+  color: var(--text-link-hover);
+}
+
+.sm {
+  min-height: calc(var(--control-h) * 0.8);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.md {
+  font-size: var(--fs-body);
+}

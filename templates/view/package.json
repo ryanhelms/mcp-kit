@@ -1,0 +1,37 @@
+{
+  "name": "acme-issue-board-view",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An MCP App view built on @ryanhelms/mcp-kit/view: one HTML file a kit server serves at its ui:// resource.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/check-animation.mjs && vite build && node scripts/check-budget.mjs",
+    "check:animation": "node scripts/check-animation.mjs",
+    "check:budget": "node scripts/check-budget.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "dev": "vite build && vite --open /dev/host.html",
+    "host": "vite --open /dev/host.html",
+    "test": "vitest run && node scripts/check-tokens.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@ryanhelms/mcp-kit": "0.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^4.1.12"
+  }
+}

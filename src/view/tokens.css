@@ -1,0 +1,145 @@
+/*
+ * @ryanhelms/mcp-kit/view/tokens.css: the design tokens a view needs, in both
+ * themes. Self-contained: it imports nothing.
+ *
+ * Light is the default (:root). Dark applies under :root[data-theme="dark"],
+ * which connectView sets from the host's theme. Where the MCP Apps spec has a
+ * host style variable for a token, the token reads it first and falls back to
+ * the kit's own value, so a host's look applies even before applyHostTheme
+ * writes the tokens (HOST_STYLE_TOKEN_MAP in @ryanhelms/mcp-kit/apps/contract).
+ *
+ * The neutral palette keeps every text colour at WCAG AAA contrast (7:1 or
+ * more) on the surfaces it is drawn on, in both themes, including each status
+ * colour on its own -bg.
+ */
+:root {
+  color-scheme: light;
+
+  /* Spacing (the spec has no host variable for spacing) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  /* Type */
+  --font-body: var(
+    --font-sans,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif
+  );
+  --font-display: var(
+    --font-sans,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif
+  );
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-sm: var(--font-text-sm-size, 0.8125rem);
+  --fs-body: var(--font-text-md-size, 0.9375rem);
+  --fs-body-lg: var(--font-text-lg-size, 1.0625rem);
+  --fs-h3: 1.25rem;
+  --fs-h4: 1.0625rem;
+  --fw-regular: var(--font-weight-normal, 400);
+  --fw-medium: var(--font-weight-medium, 500);
+  --fw-semibold: var(--font-weight-semibold, 600);
+  --fw-bold: var(--font-weight-bold, 700);
+  --lh-body: 1.5;
+  --lh-heading: 1.25;
+  --ls-eyebrow: 0.06em;
+
+  /* Surfaces */
+  --surface-page: var(--color-background-primary, #ffffff);
+  --surface-card: var(--color-background-primary, #ffffff);
+  --surface-subtle: var(--color-background-secondary, #f3f4f6);
+  --surface-dark: var(--color-background-inverse, #1f2328);
+
+  /* Text */
+  --text-heading: var(--color-text-primary, #111418);
+  --text-body: var(--color-text-primary, #1f2328);
+  --text-muted: var(--color-text-secondary, #3d444d);
+  --text-on-dark: var(--color-text-inverse, #ffffff);
+  --text-on-brand: #ffffff;
+  --text-link: #0b4f9c;
+  --text-link-hover: #083a73;
+  --text-error: var(--color-text-danger, #8a1010);
+
+  /* Brand and focus */
+  --brand-primary: #0b4f9c;
+  --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--brand-primary);
+
+  /* Status: each colour is text on its own -bg */
+  --status-ok: var(--color-text-success, #0f5323);
+  --status-ok-bg: var(--color-background-success, #e8f5ec);
+  --status-warn: var(--color-text-warning, #6b4100);
+  --status-warn-bg: var(--color-background-warning, #fff4dc);
+  --status-crit: var(--color-text-danger, #8a1010);
+  --status-crit-bg: var(--color-background-danger, #fdecec);
+
+  /* Borders */
+  --border-hairline: var(--border-width-regular, 1px);
+  --border-strong: 2px;
+  --border-default: var(--color-border-primary, #d0d7de);
+  --border-strong-color: var(--color-border-secondary, #6e7781);
+
+  /* Radii */
+  --radius-xs: var(--border-radius-xs, 2px);
+  --radius-sm: var(--border-radius-sm, 4px);
+  --radius-md: var(--border-radius-md, 8px);
+  --radius-lg: var(--border-radius-lg, 12px);
+  --radius-pill: var(--border-radius-full, 9999px);
+
+  /* Shadows */
+  --shadow-card: var(--shadow-sm, 0 1px 2px rgba(17, 20, 24, 0.08));
+  --shadow-card-hover: var(--shadow-md, 0 2px 8px rgba(17, 20, 24, 0.12));
+  --shadow-overlay: var(--shadow-lg, 0 8px 24px rgba(17, 20, 24, 0.18));
+
+  /* Controls and loading */
+  --control-h: 32px;
+  --skeleton-base: rgba(31, 35, 40, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-page: var(--color-background-primary, #0d1117);
+  --surface-card: var(--color-background-primary, #161b22);
+  --surface-subtle: var(--color-background-secondary, #1c2129);
+  --surface-dark: var(--color-background-inverse, #010409);
+
+  --text-heading: var(--color-text-primary, #f5f7fa);
+  --text-body: var(--color-text-primary, #e6edf3);
+  --text-muted: var(--color-text-secondary, #b8c0ca);
+  --text-on-dark: var(--color-text-inverse, #ffffff);
+  --text-on-brand: #0d1117;
+  --text-link: #8cc4ff;
+  --text-link-hover: #b5d9ff;
+  --text-error: var(--color-text-danger, #ffb3ad);
+
+  --brand-primary: #8cc4ff;
+
+  --status-ok: var(--color-text-success, #9be6ad);
+  --status-ok-bg: var(--color-background-success, #0f2a17);
+  --status-warn: var(--color-text-warning, #ffd58a);
+  --status-warn-bg: var(--color-background-warning, #2e2208);
+  --status-crit: var(--color-text-danger, #ffb3ad);
+  --status-crit-bg: var(--color-background-danger, #3a1414);
+
+  --border-default: var(--color-border-primary, #30363d);
+  --border-strong-color: var(--color-border-secondary, #8b949e);
+
+  --shadow-card: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.4));
+  --shadow-card-hover: var(--shadow-md, 0 2px 8px rgba(0, 0, 0, 0.5));
+  --shadow-overlay: var(--shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.6));
+
+  --skeleton-base: rgba(230, 237, 243, 0.1);
+}

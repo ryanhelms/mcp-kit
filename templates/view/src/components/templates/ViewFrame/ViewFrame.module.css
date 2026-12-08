@@ -1,0 +1,17 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.body {
+  min-width: 0;
+}
+
+.footer {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}

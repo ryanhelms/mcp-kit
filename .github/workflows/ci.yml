@@ -1,0 +1,105 @@
+name: CI
+
+# The PR gate: lint, typecheck, test, build and the packed-install check on
+# every pull request and every push to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Every job only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # tsup's declaration build holds every entry in one TypeScript program,
+    # which needs about 2 GB: past Node 22's default heap on a hosted runner
+    # (ERR_WORKER_OUT_OF_MEMORY).
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    strategy:
+      matrix:
+        node: [20.x, 22.x, 24.x]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:package
+
+  # A change marked as breaking (`type!:` or a BREAKING CHANGE
+  # footer, in a commit or in the PR title or body) must add the migration
+  # note for the version it will be released in. Servers read those notes
+  # from node_modules. Format and rules:
+  # docs/migrations/README.md.
+  #
+  # Skipped for release-please's own changes: a release
+  # PR carries no change of its own, and its note was required when the
+  # breaking change merged.
+  migration-notes:
+    if: >-
+      !startsWith(github.head_ref, 'release-please--') &&
+      !(github.event_name == 'push' &&
+        startsWith(github.event.head_commit.message, 'chore(main): release '))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Require a migration note for a breaking change
+        env:
+          # Read as data, never interpolated into the script.
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PR_BASE" ]; then
+            node scripts/check-migration-notes.mjs --base "$PR_BASE" --head "$PR_HEAD"
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            node scripts/check-migration-notes.mjs --base "$PUSH_BEFORE" --head "$GITHUB_SHA"
+          else
+            node scripts/check-migration-notes.mjs --base "$GITHUB_SHA~1" --head "$GITHUB_SHA"
+          fi
+          node scripts/check-migration-notes.mjs --validate
+
+  # A single stable name for branch protection to require.
+  #
+  # Requiring the individual jobs means every added or renamed job silently
+  # stops being required — protection that erodes as the workflow changes. This
+  # one name survives that.
+  #
+  # if: always() is what makes it run at all; without it the job inherits
+  # "only if every dependency succeeded", which is exactly the case it reports on.
+  ci-ok:
+    needs: [verify, migration-notes]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report whether anything failed
+        env:
+          # Read as data rather than interpolated into the script, so a result
+          # string can never be parsed as shell.
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          set -euo pipefail
+          echo "$RESULTS" | jq -r 'to_entries[] | "  \(.key): \(.value.result)"'
+          bad=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result != "success" and .value.result != "skipped")] | length')
+          if [ "$bad" != "0" ]; then
+            echo "::error::$bad job(s) did not pass"
+            exit 1
+          fi
+          echo "all green"

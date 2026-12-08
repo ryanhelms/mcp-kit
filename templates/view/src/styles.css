@@ -1,0 +1,10 @@
+/* Page base only. Every colour, size and font is a token, so the host's
+ * theme reaches it through the kit's adapter. */
+html,
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+}
