@@ -1,6 +1,6 @@
 {
   "name": "@ryanhelms/mcp-kit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "A TypeScript kit for building MCP servers and MCP Apps views: transport, token store, vendor client policy, catalog engine, compaction, learning and views",
   "type": "module",
   "license": "MIT",

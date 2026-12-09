@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/ryanhelms/mcp-kit/compare/v0.1.1...v0.2.0) (2026-12-09)
+
+
+### Features
+
+* @ryanhelms/mcp-kit 0.1.0 ([951dd97](https://github.com/ryanhelms/mcp-kit/commit/951dd97531a24a98a139d60075c97c20312872ff))
+
+
+### Bug Fixes
+
+* **ci:** give the publish build the heap CI uses ([ac2d0ac](https://github.com/ryanhelms/mcp-kit/commit/ac2d0ac2b6fc7c79f847d481e432e77553f38830))
+* test and CI for GitHub Packages publishing ([e425c36](https://github.com/ryanhelms/mcp-kit/commit/e425c36a0d6d7e1406e905239819dc4406e3041b))
+
 ## 0.1.0
 
 The first release of `@ryanhelms/mcp-kit`, a TypeScript kit for building MCP
